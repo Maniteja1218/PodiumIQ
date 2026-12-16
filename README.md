@@ -1,26 +1,47 @@
-# PodiumIQ
+# 🏎️ PodiumIQ – Formula 1 Podium Probability Prediction
 
-Predicts each driver's probability of finishing on the podium (top 3) in a Formula 1 race, using historical results and the official starting grid.
+PodiumIQ is a machine learning project that predicts the probability of each Formula 1 driver finishing on the podium (Top 3) in a race, given the starting grid of that race.
 
-## How it works
-- 14 features covering grid position, recent team and driver form, and circuit history
-- Chronological split: train 2018–2022, validation 2023–2024, test 2025–2026
-- Compares Logistic Regression, Random Forest and HistGradientBoosting, and picks the lowest validation log loss
-- Refits the selected model on all data before predicting
+The project uses historical Formula 1 race data to identify patterns in driver performance, constructor performance, qualifying grid positions and circuit characteristics.
 
-## Results
-Selected model: HistGradientBoosting (learning rate 0.03, depth 2, 200 iterations)
+## 🧠 Machine Learning Models
 
-| Metric | Validation | Test |
-|---|---|---|
-| Log loss | 0.2256 | 0.1982 |
-| ROC AUC | 0.9305 | 0.9467 |
-| F1 score | 0.6617 | 0.7021 |
-| Correct podium drivers per race (of 3) | 2.00 | 2.09 |
+PodiumIQ compares the following algorithms:
 
-## Run it
-1. `pip install -r requirements.txt`
-2. Put `f1_historical_data.csv` in the project folder.
-3. `jupyter notebook podiumIQ_final.ipynb` and run all cells.
+- Logistic Regression
+- Random Forest Classifier
+- Histogram-based Gradient Boosting
 
-To predict another race, change `predict_upcoming_race(2026, 20)` in the last cell. The official starting grid must already be available through FastF1.
+The best model is selected using validation Log Loss.
+
+## 📊 Model Evaluation
+
+The models are evaluated using:
+
+- Log Loss
+- Brier Score
+- ROC AUC
+- PR AUC (Average Precision)
+- Accuracy
+- Precision
+- Recall
+- F1 Score
+- Top-3 Hits per Race
+
+The dataset is divided chronologically:
+
+| Dataset | Seasons |
+|---|---|
+| Training | 2018–2022 |
+| Validation | 2023–2024 |
+| Testing | 2025–2026 |
+
+## 🛠️ Technologies Used
+
+- Python
+- Jupyter Notebook
+- Pandas
+- NumPy
+- Scikit-learn
+- Matplotlib
+- Joblib
