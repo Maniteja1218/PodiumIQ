@@ -1,0 +1,7 @@
+fastf1
+joblib
+numpy
+pandas
+scikit-learn
+jinja2
+notebook
